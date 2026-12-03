@@ -29,15 +29,15 @@ solveP1 trees =
 
 solveP2 :: Set Point -> Int
 solveP2 trees =
-  (`div` 4) . length $
+  length
     [ ()
     | p1@(x1, y1) <- points
     , p2@(x2, y2) <- points
-    , p1 /= p2
     , let dx = x2 - x1
           dy = y2 - y1
           p3 = (x2 - dy, y2 + dx)
           p4 = (x1 - dy, y1 + dx)
+    , dx <= 0 && dy > 0
     , S.member p3 trees
     , S.member p4 trees
     ]
